@@ -603,12 +603,59 @@ footer.foot { border-top: 0 !important; margin-top: 36px !important; padding-top
 .memo-pic { margin: 0; border: 3px solid #1f1f1f; border-radius: 18px; overflow: hidden; box-shadow: 4px 4px 0 #1f1f1f; background: #e4ebff; }
 .memo-pic img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .memo-cap { margin: 14px 0 0; color: #555; font-size: .95rem; letter-spacing: .2em; }
+/* ===== 聖誕節 ===== */
+/* 飄雪 */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 25; overflow: hidden; }
+.snow i { position: absolute; top: -12px; display: block; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.9);
+  animation-name: snow-fall, snow-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; }
+@keyframes snow-fall { to { transform: translateY(calc(100vh + 24px)); } }
+@keyframes snow-sway { from { margin-left: -10px; } to { margin-left: 10px; } }
+/* 聖誕帽 */
+.logo { position: relative; }
+.logo .santa { position: absolute; width: 26px !important; height: 20px !important; left: 14px; top: -9px; transform: rotate(16deg); z-index: 1; pointer-events: none; }
+/* 彩燈 */
+header.bar { position: sticky; }
+.xmas-lights { position: absolute; left: 0; right: 0; top: calc(100% + 11px); height: 22px; display: flex; justify-content: space-around; pointer-events: none; z-index: 2;
+  background: radial-gradient(ellipse 60% 100% at 50% 0, transparent 62%, #1f1f1f 63% 70%, transparent 71%) 0 -6px / 34px 12px repeat-x; }
+.xmas-lights i { width: 9px; height: 13px; margin-top: 3px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; border: 1.5px solid #1f1f1f; position: relative;
+  animation: bulb 1.6s ease-in-out infinite; }
+.xmas-lights i::before { content: ""; position: absolute; left: 1px; right: 1px; top: -5px; height: 5px; background: #1f1f1f; border-radius: 2px 2px 0 0; }
+.xmas-lights i:nth-child(5n+1) { background: #ef3b36; box-shadow: 0 0 8px #ef3b36; }
+.xmas-lights i:nth-child(5n+2) { background: #ffd21f; box-shadow: 0 0 8px #ffd21f; animation-delay: -.4s; }
+.xmas-lights i:nth-child(5n+3) { background: #2fb24c; box-shadow: 0 0 8px #2fb24c; animation-delay: -.8s; }
+.xmas-lights i:nth-child(5n+4) { background: #8fc3ff; box-shadow: 0 0 8px #8fc3ff; animation-delay: -1.2s; }
+.xmas-lights i:nth-child(5n+5) { background: #ff6fae; box-shadow: 0 0 8px #ff6fae; animation-delay: -.2s; }
+.xmas-lights i:nth-child(even) { transform: rotate(8deg); }
+.xmas-lights i:nth-child(odd) { transform: rotate(-8deg); }
+@keyframes bulb { 50% { filter: brightness(.55); box-shadow: none; } }
+@media (max-width: 559px) { .xmas-lights i:nth-child(n+21) { display: none; } }
+/* 主橫幅角色圓框上的聖誕小貼紙 */
+#heroPics .hp::after { content: ""; position: absolute; width: 38%; height: 38%; background: center / contain no-repeat; pointer-events: none; z-index: 2; }
+#heroPics .hp:nth-child(1)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E%3Cpath d=%22M24 22 C18 10 8 10 3 14 C7 16 7 20 4 23 C9 23 12 27 12 31 C16 27 21 27 24 22Z%22 fill=%22%232fb24c%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 22 C30 10 40 10 45 14 C41 16 41 20 44 23 C39 23 36 27 36 31 C32 27 27 27 24 22Z%22 fill=%22%232fb24c%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2220%22 cy=%2225%22 r=%225%22 fill=%22%23ef3b36%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2228%22 cy=%2225%22 r=%225%22 fill=%22%23ef3b36%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2224%22 cy=%2218%22 r=%225%22 fill=%22%23ef3b36%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2222.5%22 cy=%2216.5%22 r=%221.4%22 fill=%22%23fff%22/%3E%3C/svg%3E"); top: -10%; left: -8%; transform: rotate(-12deg); }
+#heroPics .hp:nth-child(2)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Crect x=%226%22 y=%2217%22 width=%2232%22 height=%2223%22 rx=%223%22 fill=%22%23ef3b36%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Crect x=%223%22 y=%2211%22 width=%2238%22 height=%229%22 rx=%223%22 fill=%22%23ff6f6a%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Crect x=%2219%22 y=%2211%22 width=%226%22 height=%2229%22 fill=%22%23ffd21f%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M22 11 C16 2 8 6 13 11Z M22 11 C28 2 36 6 31 11Z%22 fill=%22%23ffd21f%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); bottom: -8%; right: -10%; transform: rotate(10deg); }
+#heroPics .hp:nth-child(3)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 48%22%3E%3Cpath d=%22M14 44 L14 16 A9 9 0 0 1 32 16%22 fill=%22none%22 stroke=%22%231f1f1f%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14 44 L14 16 A9 9 0 0 1 32 16%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14 44 L14 16 A9 9 0 0 1 32 16%22 fill=%22none%22 stroke=%22%23ef3b36%22 stroke-width=%226%22 stroke-dasharray=%224 4%22/%3E%3C/svg%3E"); top: -12%; right: -6%; transform: rotate(14deg); }
+#heroPics .hp:nth-child(4)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Cpath d=%22M22 3 L27.5 15.5 L41 16.5 L30.5 25.5 L34 39 L22 31.5 L10 39 L13.5 25.5 L3 16.5 L16.5 15.5Z%22 fill=%22%23ffd21f%22 stroke=%22%231f1f1f%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2218%22 cy=%2221%22 r=%221.6%22 fill=%22%231f1f1f%22/%3E%3Ccircle cx=%2226%22 cy=%2221%22 r=%221.6%22 fill=%22%231f1f1f%22/%3E%3Cpath d=%22M19 25.5 Q22 28 25 25.5%22 stroke=%22%231f1f1f%22 stroke-width=%221.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); top: -12%; left: -6%; transform: rotate(-10deg); }
+/* 聖誕橫幅 */
+.xmas-banner { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 24px 0 0; padding: 12px 18px; text-align: center;
+  background: #ef3b36; color: #fff; border: 3px solid #1f1f1f; border-radius: 18px; box-shadow: 4px 4px 0 #1f1f1f; position: relative; overflow: hidden; }
+.xmas-banner::before, .xmas-banner::after { content: ""; position: absolute; left: 0; right: 0; height: 8px;
+  background: repeating-linear-gradient(-45deg, #fff 0 8px, #2fb24c 8px 16px); }
+.xmas-banner::before { top: 0; border-bottom: 2px solid #1f1f1f; }
+.xmas-banner::after { bottom: 0; border-top: 2px solid #1f1f1f; }
+.xmas-banner p { margin: 6px 0; display: grid; gap: 2px; }
+.xmas-banner b { font-size: 1.15rem; font-weight: 900; letter-spacing: .04em; text-shadow: 2px 2px 0 #1f1f1f; }
+.xmas-banner span { font-size: .88rem; font-weight: 700; }
+.xmas-banner .xb-ic { width: 40px; height: 44px; flex: none; }
+@media (max-width: 559px) { .xmas-banner { gap: 8px; padding: 12px 10px; } .xmas-banner .xb-ic { width: 30px; height: 34px; } .xmas-banner b { font-size: 1rem; } .xmas-banner span { font-size: .78rem; } }
+@media (prefers-reduced-motion: reduce) { .xmas-lights i { animation: none; } }
 </style>
 
 <header class="bar">
+  <div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
   <div class="wrap">
     <div class="left">
     <h1 class="logo">
+      <svg class="santa" viewBox="0 0 40 30" aria-hidden="true"><path d="M5 24 C8 10 18 3 30 6 C34 8 36 12 35 16 C31 12 27 12 24 14 L28 24Z" fill="#ef3b36" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/><rect x="2" y="21" width="29" height="7" rx="3.5" fill="#fff" stroke="#1f1f1f" stroke-width="2"/><circle cx="35" cy="17" r="4" fill="#fff" stroke="#1f1f1f" stroke-width="2"/></svg>
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <g fill="#fff" stroke="#111" stroke-width="1.2">
           <ellipse cx="24" cy="9.5" rx="6.5" ry="8.5"/>
@@ -643,10 +690,16 @@ footer.foot { border-top: 0 !important; margin-top: 36px !important; padding-top
     <div class="hero-text">
       <p class="eyebrow shop-name">HUA SHOP</p>
       <h2 class="sr">幫紙娃娃挑一套新衣服</h2>
-      <p class="sub">٩(๑´3｀๑)۶ welcome !!!</p>
+      <p class="sub">٩(๑´3｀๑)۶ Merry Christmas !!!</p>
     </div>
     <div class="hero-pics" id="heroPics"></div>
   </section>
+
+  <div class="xmas-banner" role="note">
+    <svg class="xb-ic" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 4 L32 18 H26 L36 30 H24 V38 H16 V30 H4 L14 18 H8Z" fill="#2fb24c" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="30" width="8" height="10" fill="#8a5a3c" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="15" cy="22" r="2" fill="#ef3b36"/><circle cx="25" cy="25" r="2" fill="#ffd21f"/><circle cx="20" cy="15" r="2" fill="#8fc3ff"/><path d="M20 0 L21.5 3 L24.5 3.3 L22.2 5.2 L23 8.2 L20 6.6 L17 8.2 L17.8 5.2 L15.5 3.3 L18.5 3Z" fill="#ffd21f" stroke="#1f1f1f" stroke-width="1"/></svg>
+    <p><b>Merry Christmas ✿</b><span>聖誕快樂！今年也謝謝大家來逛 HUA&nbsp;SHOP</span></p>
+    <svg class="xb-ic" aria-hidden="true" viewBox="0 0 44 44"><rect x="6" y="17" width="32" height="23" rx="3" fill="#ef3b36" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="3" y="11" width="38" height="9" rx="3" fill="#ff6f6a" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="11" width="6" height="29" fill="#ffd21f" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 11 C16 2 8 6 13 11Z M22 11 C28 2 36 6 31 11Z" fill="#ffd21f" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </div>
 
   <section class="cat-sec" id="cats">
     <h3 class="script">Shop by Category</h3>
@@ -3012,6 +3065,22 @@ function copyText(text, okMsg) {
 $("copyDc").addEventListener("click", function (e) { e.preventDefault(); copyText("im.bonnie", "已複製 im.bonnie ✿"); });
 $("goTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 $("goEnd").addEventListener("click", function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); });
+/* ===== 聖誕節：飄雪＋彩燈（不想要時刪掉這段和 CSS「聖誕節」那段即可） ===== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var snow = document.createElement("div"); snow.className = "snow"; snow.setAttribute("aria-hidden", "true");
+  var n = window.innerWidth < 560 ? 22 : 40, html = "";
+  for (var i = 0; i < n; i++) {
+    var size = 4 + Math.random() * 6, dur = 9 + Math.random() * 10;
+    html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) +
+      'px;animation-duration:' + dur.toFixed(1) + 's,' + (3 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) +
+      's,-' + (Math.random() * 3).toFixed(1) + 's;opacity:' + (.55 + Math.random() * .45).toFixed(2) + '"></i>';
+  }
+  snow.innerHTML = html;
+  if (!reduce) document.body.appendChild(snow);
+  var lights = document.getElementById("xmasLights");
+  if (lights) { var b = ""; for (var j = 0; j < 40; j++) b += "<i></i>"; lights.innerHTML = b; }
+})();
 $("scrim").addEventListener("click", closeCart);
 document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target && e.target.id === "goPage") { e.preventDefault(); goPage(e.target.value); } });
 $("q").addEventListener("input", function (e) { query = e.target.value; page = 1; renderGrid(); });
